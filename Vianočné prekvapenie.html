@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vianočné prekvapenie</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap">
+
+<style>
+:root {
+  --bg-top: #1d5c3a;
+  --bg-mid: #0f2e1e;
+  --bg-bot: #081a10;
+  --text: #fff8e7;
+  --accent: #ffd98a;
+  --card: rgba(255, 255, 255, 0.07);
+  --line: rgba(255, 255, 255, 0.14);
+
+  /* Viewport dimensions */
+  --sw: 1vw;
+  --sh: 1vh;
+
+  --page-width: min(94vw, 1100px);
+  --main-padding: clamp(12px, 2.5vw, 28px);
+  --title-size: clamp(2rem, 6vw, 3.8rem);
+  --body-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  --gift-width: clamp(180px, 25vw, 270px);
+  --stage-width: clamp(125px, 17vw, 170px);
+  --stage-height: clamp(115px, 16vh, 150px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-top: #163f2a;
+    --bg-mid: #0a2216;
+    --bg-bot: #051510;
+    --card: rgba(255, 255, 255, 0.05);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-top: #163f2a;
+  --bg-mid: #0a2216;
+  --bg-bot: #051510;
+  --card: rgba(255, 255, 255, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(
+    180deg,
+    var(--bg-top) 0%,
+    var(--bg-mid) 60%,
+    var(--bg-bot) 100%
+  );
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Snow */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.flake {
+  position: absolute;
+  top: -3vh;
+  color: #fff;
+  animation: fall linear infinite;
+  user-select: none;
+}
+
+@keyframes fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--sway, 20px), 115vh, 0);
+  }
+}
+
+/* Main layout */
+main {
+  position: relative;
+  z-index: 1;
+  width: var(--page-width);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding:
+    env(safe-area-inset-top, 0px)
+    var(--main-padding)
+    max(3vh, env(safe-area-inset-bottom, 0px));
+}
+
+/* Christmas lights */
+.lights {
+  position: relative;
+  height: clamp(24px, 4vh, 36px);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1vw;
+  margin: 0 -1vw;
+}
+
+.lights::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.5vh;
+  height: max(2px, 0.3vh);
+  background: #0b3d22;
+  border-radius: 2px;
+}
+
+.lights i {
+  position: relative;
+  display: block;
+  width: clamp(7px, 1.1vw, 12px);
+  height: clamp(12px, 2vh, 18px);
+  margin-top: 0.5vh;
+  border-radius: 0 0 8px 8px;
+  background: var(--c);
+  box-shadow: 0 0 10px 2px var(--c);
+  animation: twinkle 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+/* Headings */
+h1 {
+  font-family: "Mountains of Christmas", Georgia, serif;
+  font-size: var(--title-size);
+  text-align: center;
+  margin: 2vh 0 0.5vh;
+  color: var(--accent);
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  line-height: 1.15;
+}
+
+.sub {
+  text-align: center;
+  margin: 0;
+  font-size: var(--body-size);
+  opacity: 0.9;
+}
+
+.wish {
+  width: min(90%, 65ch);
+  min-height: clamp(5em, 12vh, 8.5em);
+  margin: 3vh auto 0;
+  text-align: center;
+  font-size: var(--body-size);
+  line-height: 1.6;
+  color: var(--text);
+  opacity: 0.92;
+}
+
+/* Gifts */
+.gifts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2.5vw, 24px);
+  margin-top: clamp(4vh, 9vh, 14vh);
+}
+
+.gift {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.5vh, 12px);
+  min-width: 0;
+  padding: clamp(12px, 2.5vw, 26px) clamp(6px, 1.5vw, 16px);
+  border-radius: clamp(12px, 2vw, 22px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gift:hover {
+  transform: translateY(-0.5vh);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+}
+
+.gift:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.gift.open {
+  z-index: 2;
+}
+
+.stage {
+  position: relative;
+  width: var(--stage-width);
+  height: var(--stage-height);
+  max-width: 100%;
+  margin-top: 1vh;
+}
+
+.gift:not(.open):hover .stage {
+  animation: wiggle 1s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-4deg); }
+  40% { transform: rotate(4deg); }
+  60% { transform: rotate(-3deg); }
+  80% { transform: rotate(2deg); }
+}
+
+.body {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 0;
+  height: 69%;
+  background: var(--box);
+  border-radius: 6px;
+  box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.6s ease;
+}
+
+.rv {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 12%;
+  transform: translateX(-50%);
+  background: var(--ribbon);
+}
+
+.lid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 32%;
+  background: var(--lid);
+  border-radius: 8px;
+  transform-origin: 0% 100%;
+  transition: transform 0.8s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.rh {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 42%;
+  transform: translateY(-50%);
+  background: var(--ribbon);
+}
+
+.bow {
+  position: absolute;
+  left: 50%;
+  top: -42%;
+  width: 0;
+  height: 0;
+}
+
+.bow i {
+  position: absolute;
+  top: 0;
+  width: clamp(20px, 3vw, 32px);
+  height: clamp(15px, 2.5vw, 24px);
+  border: clamp(4px, 0.6vw, 6px) solid var(--ribbon);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.bow i:nth-child(1) {
+  left: -30px;
+  transform: rotate(-25deg);
+}
+
+.bow i:nth-child(2) {
+  left: 4px;
+  transform: rotate(25deg);
+}
+
+.bow::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ribbon);
+}
+
+.gift.open .lid {
+  transform: translate(6px, -34px) rotate(-26deg);
+}
+
+.gift.open .body {
+  box-shadow: 0 0 42px 10px var(--glow),
+              inset 0 -8px 0 rgba(0, 0, 0, 0.12);
+}
+
+.name {
+  font-size: clamp(0.85rem, 1.8vw, 1.2rem);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hint {
+  font-size: clamp(0.6rem, 1.2vw, 0.8rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hint::after {
+  content: "Klikni ma 🎁";
+}
+
+.gift.open .hint::after {
+  content: "Otvorené ✨";
+}
+
+.foot {
+  text-align: center;
+  margin-top: 8vh;
+  color: var(--accent);
+  font-family: "Mountains of Christmas", Georgia, serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 2vw, 20px);
+  background: rgba(3, 14, 8, 0.8);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.sheet {
+  position: relative;
+  width: min(100%, 720px);
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow: auto;
+  padding: clamp(12px, 2.5vw, 22px);
+  border-radius: clamp(12px, 2vw, 20px);
+  background: #fffaf0;
+  color: #3a2316;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: pop 0.45s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6) rotate(-4deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.sheet-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1vh;
+}
+
+.close {
+  width: clamp(36px, 5vw, 48px);
+  height: clamp(36px, 5vw, 48px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 3px solid #fffaf0;
+  border-radius: 50%;
+  background: #8b1e1e;
+  color: #fff;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.close:hover {
+  background: #a82424;
+}
+
+.close:focus-visible {
+  outline: 3px solid #ffd98a;
+  outline-offset: 2px;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 65vh;
+  max-height: 65dvh;
+  border-radius: 12px;
+  background: #f3e9d6;
+  overflow: hidden;
+}
+
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.frame img.missing {
+  display: none;
+}
+
+.ph {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #b89f7c;
+  border-radius: 12px;
+  color: #8a6d4a;
+  font: 600 1rem ui-monospace, Menlo, Consolas, monospace;
+}
+
+.frame img.missing + .ph {
+  display: flex;
+}
+
+#m-cap {
+  margin: 2vh 0 0;
+  text-align: center;
+  font-family: "Mountains of Christmas", Georgia, serif;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  color: #8b1e1e;
+}
+
+/* Image navigation */
+.image-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(6px, 1.5vw, 16px);
+  margin-top: 2vh;
+}
+
+.image-controls button {
+  padding: clamp(8px, 1.2vh, 12px) clamp(10px, 1.5vw, 20px);
+  border: none;
+  border-radius: 10px;
+  background: #8b1e1e;
+  color: white;
+  font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.image-controls button:hover:not(:disabled) {
+  background: #a82424;
+}
+
+.image-controls button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+#image-counter {
+  min-width: 35px;
+  text-align: center;
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+  color: #8b1e1e;
+  font-weight: 700;
+}
+
+/* Narrow screens */
+@media (max-width: 600px) {
+  :root {
+    --page-width: 100vw;
+    --main-padding: 12px;
+    --stage-width: clamp(90px, 25vw, 145px);
+    --stage-height: clamp(95px, 15vh, 130px);
+  }
+
+  .gifts {
+    grid-template-columns: 1fr;
+    width: min(100%, 340px);
+    margin: 5vh auto 0;
+    gap: 14px;
+  }
+
+  .gift {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 18px;
+    min-height: 110px;
+  }
+
+  .stage {
+    flex: 0 0 var(--stage-width);
+    margin: 0;
+  }
+
+  .name {
+    flex: 1;
+    text-align: center;
+  }
+
+  .hint {
+    min-width: 75px;
+    text-align: center;
+  }
+
+  .foot {
+    margin-top: 5vh;
+  }
+}
+
+/* Very short screens */
+@media (max-height: 550px) {
+  .wish {
+    min-height: 0;
+    margin-top: 1vh;
+  }
+
+  .gifts {
+    margin-top: 3vh;
+  }
+
+  .stage {
+    height: 100px;
+  }
+
+  .foot {
+    margin-top: 3vh;
+  }
+
+  .frame {
+    max-height: 55dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flake,
+  .lights i,
+  .gift .stage,
+  .sheet {
+    animation: none;
+  }
+
+  .lid,
+  .body {
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<main>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+
+  <h1>Vianočné prekvapenie</h1>
+  <p class="sub">Vyber si darček a otvor ho 🎄</p>
+
+  <p class="wish">
+    Drahá Katka, <br>
+    pred nejakým časom si ma poprosila, či by som ti nenakreslila tetovanie - a ja som sa s tým teda nepoponáhľala. Ale už ti asi došlo, čo ukrývajú tieto vianočné darčeky. 
+    Dúfam, že som sa trafila aspoň v niečom a nájdeš tam motív, ktorý ťa chytí za srdiečko!<br>
+    Tvoja spriaznená duša, Isabelle.
+  </p>
+
+  <section class="gifts">
+
+    <button class="gift"
+            data-images="11.png,12.png"
+            data-label="Návrh 1"
+            style="--box:#b3262e; --lid:#d8383f; --ribbon:#f5cf4f; --glow:#ffd98a;">
+
+      <span class="stage">
+        <span class="body"><span class="rv"></span></span>
+        <span class="lid">
+          <span class="rh"></span>
+          <span class="bow"><i></i><i></i></span>
+        </span>
+      </span>
+
+      <span class="name">Darček 1</span>
+      <span class="hint"></span>
+    </button>
+
+    <button class="gift"
+            data-images="21.png,22.png"
+            data-label="Návrh 2"
+            style="--box:#1f7a4d; --lid:#2b9562; --ribbon:#e53935; --glow:#9dffc4;">
+
+      <span class="stage">
+        <span class="body"><span class="rv"></span></span>
+        <span class="lid">
+          <span class="rh"></span>
+          <span class="bow"><i></i><i></i></span>
+        </span>
+      </span>
+
+      <span class="name">Darček 2</span>
+      <span class="hint"></span>
+    </button>
+
+    <button class="gift"
+            data-images="31.png,32.png"
+            data-label="Návrh 3"
+            style="--box:#f4ecdc; --lid:#ffffff; --ribbon:#2e7d4f; --glow:#fff3c4;">
+
+      <span class="stage">
+        <span class="body"><span class="rv"></span></span>
+        <span class="lid">
+          <span class="rh"></span>
+          <span class="bow"><i></i><i></i></span>
+        </span>
+      </span>
+
+      <span class="name">Darček 3</span>
+      <span class="hint"></span>
+    </button>
+
+  </section>
+
+  <p class="foot">Veselé Vianoce</p>
+</main>
+
+<!-- Modal -->
+<div class="modal" id="modal" hidden>
+
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-cap">
+
+    <div class="sheet-top">
+      <button class="close" id="m-close" aria-label="Zavrieť">×</button>
+    </div>
+
+    <div class="frame">
+      <img id="m-img" alt="">
+      <div class="ph" id="m-ph"></div>
+    </div>
+
+    <p id="m-cap"></p>
+
+    <div class="image-controls">
+      <button id="prev-img">← Návrh</button>
+      <span id="image-counter">1 / 2</span>
+      <button id="next-img">Vizualizácia →</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+
+  // Svetielka
+  var lights = document.getElementById('lights');
+  var colors = ['#ff4d4d', '#ffd166', '#06d6a0', '#4cc9f0', '#ff8fab'];
+
+  for (var i = 0; i < 16; i++) {
+    var b = document.createElement('i');
+    b.style.setProperty('--c', colors[i % colors.length]);
+    b.style.animationDelay = (i * 0.2) + 's';
+    lights.appendChild(b);
+  }
+
+  // Sneh
+  var reduce = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var snow = document.getElementById('snow');
+
+  if (!reduce) {
+    for (var j = 0; j < 45; j++) {
+      var f = document.createElement('span');
+
+      f.className = 'flake';
+      f.textContent = '❄';
+      f.style.left = (Math.random() * 100) + '%';
+      f.style.fontSize = (8 + Math.random() * 14) + 'px';
+      f.style.opacity = (0.4 + Math.random() * 0.6).toFixed(2);
+      f.style.animationDuration = (9 + Math.random() * 12) + 's';
+      f.style.animationDelay = (-Math.random() * 20) + 's';
+      f.style.setProperty('--sway', (Math.random() * 60 - 30) + 'px');
+
+      snow.appendChild(f);
+    }
+  }
+
+  // Darčeky a obrázky
+  var modal = document.getElementById('modal');
+  var mImg = document.getElementById('m-img');
+  var mPh = document.getElementById('m-ph');
+  var mCap = document.getElementById('m-cap');
+  var closeBtn = document.getElementById('m-close');
+
+  var prevBtn = document.getElementById('prev-img');
+  var nextBtn = document.getElementById('next-img');
+  var counter = document.getElementById('image-counter');
+
+  var lastGift = null;
+  var currentImages = [];
+  var currentIndex = 0;
+  var currentLabel = '';
+
+  mImg.addEventListener('load', function () {
+    mImg.classList.remove('missing');
+  });
+
+  mImg.addEventListener('error', function () {
+    mImg.classList.add('missing');
+  });
+
+  // Aktualizácia obrázka
+  function updateImage() {
+    var src = currentImages[currentIndex];
+
+    mPh.textContent = src;
+    mImg.alt = currentLabel + ' - ' + (currentIndex + 1);
+    mImg.classList.add('missing');
+    mImg.src = src;
+
+    mCap.textContent = currentLabel;
+
+    counter.textContent =
+      (currentIndex + 1) + ' / ' + currentImages.length;
+
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = currentIndex === currentImages.length - 1;
+  }
+
+  // Zobrazenie darčeka
+  function showDesign(gift) {
+    currentImages = gift.getAttribute('data-images').split(',');
+    currentIndex = 0;
+    currentLabel = gift.getAttribute('data-label');
+
+    updateImage();
+
+    modal.hidden = false;
+    closeBtn.focus();
+  }
+
+  // Zatvorenie modalu
+  function closeModal() {
+    modal.hidden = true;
+
+    if (lastGift) {
+      lastGift.focus();
+    }
+  }
+
+  // Predchádzajúci obrázok
+  prevBtn.addEventListener('click', function () {
+    if (currentIndex > 0) {
+      currentIndex--;
+      updateImage();
+    }
+  });
+
+  // Nasledujúci obrázok
+  nextBtn.addEventListener('click', function () {
+    if (currentIndex < currentImages.length - 1) {
+      currentIndex++;
+      updateImage();
+    }
+  });
+
+  // Kliknutie na darček
+  function onGift(e) {
+    var gift = e.currentTarget;
+    lastGift = gift;
+
+    if (gift.classList.contains('open')) {
+      showDesign(gift);
+      return;
+    }
+
+    gift.classList.add('open');
+
+    setTimeout(function () {
+      showDesign(gift);
+    }, 900);
+  }
+
+  var gifts = document.querySelectorAll('.gift');
+
+  for (var k = 0; k < gifts.length; k++) {
+    gifts[k].addEventListener('click', onGift);
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) {
+      closeModal();
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>
